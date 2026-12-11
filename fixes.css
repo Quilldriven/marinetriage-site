@@ -218,3 +218,21 @@ main .head h2::after,h2.sub::after{animation:swellDrift 5.5s linear infinite,swe
 
 /* desktop: make the hero's "Live video help for saltwater, reef and freshwater" line easier to read */
 @media(min-width:901px){.pagehead.hero .kicker{font-size:14px;letter-spacing:.1em;color:#F3E2B8}}
+
+/* home hero: the "Live video help for saltwater, reef & freshwater systems" line sits under the headline
+   and pulses between bright green and white so it gets noticed. Same size as before. */
+.pagehead.hero .kicker.hero-live{margin:6px 0 20px;color:#3DFF8A;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(61,255,138,.55)}
+@media(prefers-reduced-motion:no-preference){
+.pagehead.hero .kicker.hero-live{animation:liveFlash 2.2s ease-in-out infinite}
+@keyframes liveFlash{0%,100%{color:#3DFF8A;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(61,255,138,.75)}50%{color:#FFFFFF;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(255,255,255,.7)}}
+}
+
+/* wave runs the full width of the page column, so it lines up with the cards below it */
+main .wrap{container-type:inline-size}
+main .head h2::after{width:640px;width:100cqw;height:26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 92%,transparent)}
+h2.sub::after{width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent)}
+
+/* waves run the full width of the page column, so they match the section above them */
+main .head h2::after{width:calc(min(1040px,100vw) - 36px);max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.narrow .head h2::after{width:calc(min(760px,100vw) - 36px)}
+h2.sub::after{width:100%}
