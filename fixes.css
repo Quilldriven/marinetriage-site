@@ -1,0 +1,199 @@
+/* Small fixes that load after styles.css. Keep this file next to styles.css. */
+
+/* round icons on the problem tiles no longer cover the tile text */
+a.jump.jump,.alt a.jump.jump{padding-left:84px}
+
+/* wide screens: logo, page links and Emergency button stay on one row */
+@media(min-width:1401px){
+.nav{max-width:1400px;flex-wrap:nowrap;column-gap:10px}
+.brand{white-space:nowrap}
+.brand-mark{width:88px;height:55px}
+header.scrolled .brand-mark{width:70px;height:44px}
+.links a{padding:8px 7px;font-size:14px}
+.nav .btn{flex:none}
+}
+
+/* phones and tablets: sound buttons live in the header */
+@media(max-width:1140px){
+.sound-box.in-nav{position:static;order:3;flex-direction:row;gap:6px;margin-left:auto}
+.sound-box.in-nav button{width:34px;height:34px;padding:0;justify-content:center;font-size:15px}
+.sound-box.in-nav em{display:none}
+footer{padding-bottom:44px}
+}
+@media(max-width:600px){.brand{flex:0 0 100%}}
+@media(max-width:389px){
+.nav{column-gap:6px;padding-inline:12px}
+.sound-box.in-nav{gap:4px}
+.sound-box.in-nav button{width:28px;height:28px;font-size:12px}
+.nav .btn.gold{padding:8px;font-size:10.5px;letter-spacing:.02em}
+.nav .menu-toggle{padding:7px 10px;font-size:13px}
+}
+
+/* the short note under the top buttons stays a readable width */
+.pagehead p.small{max-width:62ch}
+
+/* "After you pay" note on the help page */
+.after-pay{margin:28px 0 0;padding:14px 18px;border:1px solid var(--tile-line);border-left:5px solid var(--sand);border-radius:12px;background:rgba(3,26,40,.55)}
+
+
+/* ===== Front page opening: headline and live-video line ===== */
+@font-face{font-family:"MTS Anton";src:url("/media/anton.woff2") format("woff2");font-display:swap}
+.hero .hero-title{max-width:none;margin:6px 0 14px;font-family:"MTS Anton",Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:clamp(44px,min(12vw,11.5vh),80px);line-height:1.04;letter-spacing:.005em}
+.hero-title .ht{display:block;padding-bottom:.12em;width:fit-content;max-width:100%;color:#F5E7C2;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-size:260% 100%;filter:drop-shadow(0 5px 0 rgba(3,20,32,.65)) drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.hero-title .ht1{background-image:linear-gradient(100deg,#FF5A70 0%,#FF8A99 30%,#fff 50%,#FF8A99 70%,#FF5A70 100%)}
+.hero-title .ht2{background-image:linear-gradient(100deg,#F5E7C2 0%,#FFF3D4 30%,#8CF7E2 50%,#FFF3D4 70%,#F5E7C2 100%)}
+.hero-camera{display:flex;align-items:center;gap:16px;max-width:36em;margin:0 0 16px;padding:12px 18px;border-radius:16px;border:1px solid var(--tile-line,rgba(255,255,255,.25));border-left:6px solid var(--gold,#E9C46A);background:rgba(4,34,52,.8);box-shadow:0 14px 24px rgba(0,0,0,.35);font-size:clamp(17px,1.6vw,20px);line-height:1.35;font-weight:600;color:#fff}
+.hero-camera i{flex:none;width:16px;height:16px;border-radius:50%;background:#FF5A70}
+.hero-camera b{color:#F5E7C2}
+@media(prefers-reduced-motion:no-preference){
+.hero-title .ht{animation:htIn .75s cubic-bezier(.2,1.25,.4,1) both,htShine 6s linear infinite}
+.hero-title .ht1{animation-delay:.1s,1.2s}
+.hero-title .ht2{animation-delay:.55s,1.9s}
+@keyframes htIn{from{opacity:0;transform:translateY(30px) scale(1.07)}to{opacity:1;transform:none}}
+@keyframes htShine{from{background-position:0 0}to{background-position:162.5% 0}}
+.hero-camera i{animation:livedot 1.6s ease-out infinite}
+@keyframes livedot{0%{box-shadow:0 0 0 0 rgba(255,90,112,.75)}70%,100%{box-shadow:0 0 0 13px rgba(255,90,112,0)}}
+}
+.hero-contact{margin:12px 0 18px;font-size:17px;font-weight:600}
+.hero-contact a{white-space:nowrap}
+@media(min-width:900px) and (max-height:700px){.pagehead.hero{padding-top:26px}}
+
+/* front page video: lighter shade so the reef stays vivid; dark only behind the text */
+.pagehead.hero:not(.chains-hero)::before{background:linear-gradient(90deg,rgba(3,20,32,.74) 0%,rgba(3,20,32,.5) 48%,rgba(3,20,32,0) 82%)}
+.pagehead.hero:not(.chains-hero) .hero-bg{filter:saturate(1.18) contrast(1.06)}
+.pagehead.hero .kicker,.pagehead.hero .lede,.pagehead.hero .hero-contact,.pagehead.hero p.small{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.5)}
+
+/* gallery: upright (phone-shaped) clips sit side by side at a sensible height */
+.tall-pair{margin-top:28px;justify-items:center}
+.vid.tall{width:100%;max-width:400px}
+.vid.tall video{aspect-ratio:9/16;max-height:72vh;width:auto;max-width:100%;margin:0 auto;object-fit:cover}
+@media(max-width:700px){.tall-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+/* contact buttons above each problem's advice */
+.situation .cta.top{margin:4px 0 20px}
+
+/* ===== Larger header, logo and menu ===== */
+header{background:linear-gradient(180deg,rgba(8,62,90,.94),rgba(4,28,46,.92));border-bottom:2px solid rgba(94,234,212,.55);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+header .brand .brand-mark{width:132px;height:88px;margin-right:16px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+header.scrolled .brand .brand-mark{width:90px;height:60px}
+@media(min-width:900px) and (max-width:1400px){
+.nav{max-width:1320px;column-gap:16px}
+header .nav .brand{margin-right:auto;font-size:clamp(24px,2.5vw,32px)}
+}
+@media(min-width:700px){
+header .nav .btn.gold,header .nav .menu-toggle{min-height:58px;padding:14px 30px;font-size:17px;align-items:center}
+}
+header .nav .menu-toggle{gap:12px;font-weight:800;background:linear-gradient(180deg,rgba(46,196,182,.35),rgba(46,196,182,.14));border:2px solid rgba(127,233,224,.7)}
+header .nav .menu-toggle::before{content:"";width:20px;height:14px;background:linear-gradient(currentColor 0 0) top/100% 2.5px,linear-gradient(currentColor 0 0) center/100% 2.5px,linear-gradient(currentColor 0 0) bottom/100% 2.5px;background-repeat:no-repeat}
+header .nav .menu-toggle:hover{box-shadow:0 0 20px rgba(94,234,212,.55)}
+@media(min-width:1401px){header .nav .links a{font-size:15px;padding:12px 8px}}
+@media(max-width:1400px){
+.js header .nav .links{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px;white-space:nowrap;max-height:75vh;overflow-y:auto}
+.js header.open .nav .links{display:flex}
+.js header .nav .links a{padding:14px 18px;font-size:17px;font-weight:700;border:1px solid rgba(127,233,224,.3);border-radius:14px;background:rgba(255,255,255,.05);transition:transform .18s,background .18s}
+.js header .nav .links a:hover{transform:translateY(-3px);background:rgba(46,196,182,.28)}
+.js header .nav .links a[aria-current]{background:rgba(46,196,182,.3);border-color:#7FE9E0}
+}
+@media(max-width:899px){
+header .brand .brand-mark{width:105px;height:70px}
+header.scrolled .brand .brand-mark{width:75px;height:50px}
+}
+@media(max-width:600px){
+header .brand .brand-mark{width:78px;height:52px;margin-right:10px}
+header.scrolled .brand .brand-mark{width:60px;height:40px}
+.js header .nav .links{display:none;grid-template-columns:1fr 1fr}
+.js header.open .nav .links{display:grid}
+}
+@media(min-width:390px) and (max-width:699px){
+header .nav .btn.gold{flex:1;min-height:46px;font-size:13px}
+header .nav .menu-toggle{min-height:46px;padding:10px 14px}
+}
+@media(prefers-reduced-motion:no-preference){
+.js header.open .nav .links a{animation:linkIn .35s ease-out both}
+.js header.open .nav .links a:nth-child(2n){animation-delay:.05s}
+.js header.open .nav .links a:nth-child(3n){animation-delay:.1s}
+@keyframes linkIn{from{opacity:0;translate:-18px 0}to{opacity:1;translate:0 0}}
+}
+
+@media(min-width:900px){
+header .nav{padding-block:12px}
+header .nav .btn.gold{min-height:64px;min-width:280px;font-size:18px;border-radius:18px}
+header .nav .menu-toggle{min-height:64px;min-width:180px;justify-content:center;font-size:19px;border-radius:18px}
+}
+@media(min-width:900px) and (max-width:1400px){header .nav .brand{font-size:clamp(28px,2.8vw,36px)}}
+@media(min-width:900px){header .brand .brand-mark{width:150px;height:100px}header.scrolled .brand .brand-mark{width:96px;height:64px}}
+/* phones: Emergency, sound buttons and Menu share one row */
+@media(max-width:600px){
+header .nav{column-gap:6px;padding-inline:12px}
+header .nav .btn.gold{flex:1 1 0;min-width:0;padding:8px 6px;font-size:11.5px;letter-spacing:.02em}
+header .nav .sound-box.in-nav{gap:4px;margin-left:0}
+header .nav .sound-box.in-nav button{width:30px;height:30px;font-size:12px}
+header .nav .menu-toggle{padding:8px 10px;font-size:13px;gap:7px;align-items:center}
+header .nav .menu-toggle::before{width:15px}
+}
+
+/* deep links land below the sticky header */
+#kit-tests,#where-am-i,#cycle-stages,#cycle-steps,#cycle-done,#cycle-mistakes{scroll-margin-top:150px}
+#checker button[aria-pressed=true]{transform:translateY(4px);background:linear-gradient(180deg,#F8EDCB,#D9BD84);color:var(--on-sand)}
+.kit-ctrl .kit-link{max-width:100%}
+
+/* ===== section links: jump bar, copy-link buttons, highlighted target ===== */
+section[id],h2[id],details[id],.card[id],.testing[id],[data-isosim][id]{scroll-margin-top:140px}
+.has-jumpbar .situation{scroll-margin-top:215px}
+.jumpbar{position:sticky;top:96px;z-index:40;display:flex;align-items:center;gap:8px;overflow-x:auto;white-space:nowrap;padding:9px 18px;margin:0;background:rgba(4,30,46,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid var(--tile-line);scrollbar-width:thin}
+.jumpbar span{flex:none;font:700 13px Sora,Figtree,system-ui,sans-serif;color:var(--cream);margin-right:4px}
+.jumpbar a{flex:none;padding:6px 14px;border-radius:999px;border:1px solid var(--tile-line);background:rgba(8,62,90,.8);color:#fff;text-decoration:none;font:600 14px Figtree,system-ui,sans-serif}
+.jumpbar a:hover{border-color:var(--teal)}
+.jumpbar a.on{background:linear-gradient(180deg,#F8EDCB,#D9BD84);color:var(--on-sand);border-color:var(--cream)}
+.seclink-row{margin:0 0 14px}
+details .seclink-row{padding:0 20px 18px;margin:0}
+.seclink{padding:6px 14px;border-radius:999px;border:1px solid var(--tile-line);background:rgba(3,26,40,.6);color:var(--cream);font:700 13px Sora,Figtree,system-ui,sans-serif;cursor:pointer}
+.seclink:hover{border-color:var(--teal)}
+.situation:target,details:target,.card:target,.card.price:target,[data-isosim]:target{border-color:var(--cream)!important;box-shadow:0 0 0 3px rgba(245,231,194,.6),0 0 30px rgba(245,231,194,.35)}
+@media(prefers-reduced-motion:no-preference){.situation:target,details:target,.card:target{animation:tflash 1.6s ease-out}@keyframes tflash{from{box-shadow:0 0 0 8px rgba(245,231,194,.9),0 0 50px rgba(245,231,194,.7)}}}
+
+/* session pitch and booking block */
+.pitch{margin:0 0 12px}
+.pitch dt{font:700 13px Sora,Figtree,system-ui,sans-serif;color:var(--cream);margin-top:10px}
+.pitch dd{margin:2px 0 0}
+.prelinks{font-size:15px}
+.promise{margin:12px 0 0;font-size:14px;font-weight:700}
+.bookblock{margin-top:22px;padding:18px 20px;border:1px solid var(--tile-line);border-left:5px solid var(--sand);border-radius:14px;background:rgba(3,26,40,.55)}
+.bookblock h3{margin:0 0 12px}
+.bookblock .cta{margin:0}
+.bookblock p{margin:10px 0 0}
+#checker-out p .btn{margin-bottom:10px}
+
+/* symptom finder: group headings clear the jump bar; 12 nav links may wrap */
+.has-jumpbar h2[id]{scroll-margin-top:215px}
+@media(min-width:1401px){header .nav .links{flex-wrap:wrap;min-width:0}}
+
+
+/* ===== Compact banner, one fixed size (scrolled or not) =====
+   The logo used to shrink on scroll, which changed the header height by 12 to 108px depending on screen width.
+   The header is sticky, so that moved the whole page, the browser adjusted the scroll position, and the banner
+   shook back and forth. The banner is now smaller and identical in both states, so its height never changes.
+   Keep this block last. To make the banner bigger or smaller, change the numbers here only. */
+header .brand .brand-mark,header.scrolled .brand .brand-mark{width:104px;height:66px;transition:none}
+@media(min-width:900px){
+header .nav{padding-block:8px}
+header .nav .btn.gold{min-height:48px;min-width:210px;padding:10px 22px;font-size:15px;border-radius:14px}
+header .nav .menu-toggle{min-height:48px;min-width:130px;padding:10px 20px;font-size:15px;border-radius:14px}
+}
+@media(min-width:900px) and (max-width:1400px){header .nav .brand{font-size:clamp(22px,2.2vw,28px)}}
+@media(min-width:1401px){header .nav .links a{font-size:14px;padding:7px 8px}}
+@media(min-width:700px) and (max-width:899px){
+header .brand .brand-mark,header.scrolled .brand .brand-mark{width:88px;height:56px}
+header .nav .btn.gold,header .nav .menu-toggle{min-height:46px;padding:10px 22px;font-size:15px}
+}
+@media(max-width:699px){header .brand .brand-mark,header.scrolled .brand .brand-mark{width:72px;height:46px}}
+@media(max-width:600px){header .brand .brand-mark,header.scrolled .brand .brand-mark{width:66px;height:42px}}
+
+/* phones: logo and name centered above the Emergency Help / Menu row */
+@media(max-width:600px){header .nav .brand{justify-content:center;margin-right:0}header .brand .brand-mark{margin-right:10px}}
+
+/* founding offer: quiet struck-through prices */
+.price-tag s{font-size:.55em;font-weight:500;opacity:.65;margin-right:.4em}
+.bookblock .btn s{opacity:.7;margin-left:.3em}
+.card .save{font-size:14px;color:var(--cream)}
+.welcome{max-width:62ch;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.85)}

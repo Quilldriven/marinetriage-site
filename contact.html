@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Marine Triage Systems</title>
+<meta name="description" content="Describe your tank problem and send it by email.">
+<link rel="stylesheet" href="styles.css?v=20261208c">
+<link rel="stylesheet" href="fixes.css?v=20261210h">
+</head>
+<body>
+<header><div class="wrap nav"><a class='brand' href='/'>Marine Triage Systems</a>
+<a class="btn gold" href="/help">Emergency Help</a><nav class="links" aria-label="Pages"><a href='/symptoms'>Symptoms</a><a href='/home-tank'>Home tanks</a><a href='/small-store'>Small stores</a><a href='/large-store'>Large stores</a><a href='/chains'>Chains</a><a href='/isolation'>Isolation</a><a href='/water-testing'>Cycling &amp; testing</a><a href='/gallery'>Gallery</a><a href='/about'>About</a><a href='/pricing'>Pricing</a><a href='/faq'>FAQ</a><a aria-current='page' href='/contact'>Contact</a></nav></div></header>
+<main>
+<section class="pagehead"><div class="wrap"><span class="kicker">Contact</span><h1>Tell me what's happening.</h1>
+<p class="lede">Fill in what you know and skip the rest. It goes straight to me and I will reply by email. Have photos or video ready to send when I reply.</p>
+<p><b>If animals are dying now, call or text me now.</b></p><div class="cta"><a class="btn" href="sms:+14155000121">Text Me Now</a><a class="btn gold" href="tel:+14155000121">Call Now</a></div></div></section>
+<section><div class="wrap narrow"><form class='card' id='intake' action='https://formspree.io/f/mzegbgdk' method='POST'>
+<input type="hidden" name="_subject" value="New tank help request from the website">
+<p hidden><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" required></label>
+<label>I am a<select name="who"><option>Home tank owner</option><option>Small store</option><option>Large store</option><option>Chain or multi-location retailer</option><option>Club or other</option></select></label>
+<label>What do you need?<select name="service"><option data-key="" value="">Not sure yet</option><option data-key="design" value="System Design Package ($450)">System Design Package ($450)</option><option data-key="retainer" value="Ongoing Care Retainer ($125/mo)">Ongoing Care Retainer ($125/mo)</option><option data-key="store" value="Club or Store Session ($300)">Club or Store Session ($300)</option><option data-key="chain" value="Chain or multi-location proposal">Chain or multi-location proposal</option><option data-key="emergency" value="Emergency or sick tank">Emergency or sick tank</option></select></label>
+<label>Tank or system size and type<input name="tank" placeholder="e.g. 90 gallon mixed reef with sump"></label>
+<fieldset><legend>What are you seeing?</legend><label class="check"><input type="checkbox" name="sign" value="Fish dying">Fish dying</label><label class="check"><input type="checkbox" name="sign" value="Spots, dust or slime">Spots, dust or slime</label><label class="check"><input type="checkbox" name="sign" value="Heavy breathing">Heavy breathing</label><label class="check"><input type="checkbox" name="sign" value="Coral bleaching or tissue loss">Coral bleaching or tissue loss</label><label class="check"><input type="checkbox" name="sign" value="Cloudy water">Cloudy water</label><label class="check"><input type="checkbox" name="sign" value="Ammonia or nitrite showing">Ammonia or nitrite showing</label><label class="check"><input type="checkbox" name="sign" value="Salinity off or swinging">Salinity off or swinging</label><label class="check"><input type="checkbox" name="sign" value="Water too hot or too cold">Water too hot or too cold</label><label class="check"><input type="checkbox" name="sign" value="New tank cycling">New tank cycling</label><label class="check"><input type="checkbox" name="sign" value="Equipment or power failure">Equipment or power failure</label><label class="check"><input type="checkbox" name="sign" value="Trouble spreading between tanks">Trouble spreading between tanks</label></fieldset>
+<label>Changes in the last few days<textarea name="changes" rows="3" placeholder="New fish or coral, water change, new equipment, anything dosed"></textarea></label>
+<label>Latest test numbers, if any<textarea name="numbers" rows="2" placeholder="pH, salinity, ammonia, nitrite, nitrate"></textarea></label>
+<label>City and time zone<input name="tz"></label>
+<div class="cta"><button class="btn gold" type="submit">Send to Steven</button><button class="btn ghost" type="button" id="copy">Copy my details</button></div>
+<p class="muted small" id="status" role="status">This sends your details to me directly. If it does not go through, use Copy my details and email them to <b>help@marinetriage.stream</b>.</p>
+<textarea id="out" rows="9" readonly hidden aria-label="Your details"></textarea>
+</form></div></section>
+</main>
+<footer><div class="wrap"><h2>Every hour counts when animals are dying.</h2>
+<div class="cta"><a class="btn gold" href="/help">Get Emergency Help</a><a class="btn" href="sms:+14155000121">Text Me Now</a><a class='btn ghost' href='/contact'>Send a question</a></div>
+<p style="margin-top:18px">Email: <a href="mailto:help@marinetriage.stream?subject=Question%20about%20Marine%20Triage%20Systems">help@marinetriage.stream</a> &middot; Call or text: <a href="tel:+14155000121">415-500-0121</a></p>
+<nav class="foot-links" aria-label="Footer"><a href='/'>Home</a><a href='/symptoms'>Symptoms</a><a href='/home-tank'>Home tanks</a><a href='/small-store'>Small stores</a><a href='/large-store'>Large stores</a><a href='/isolation'>Isolation</a><a href='/water-testing'>Cycling &amp; testing</a><a href='/gallery'>Gallery</a><a href='/about'>About</a><a href='/pricing'>Pricing</a><a href='/faq'>FAQ</a><a href='/contact'>Contact</a><a href='/chains'>Chains</a><a href='/cloudy-saltwater-tank'>Cloudy tank guide</a><a href='/reef-crash-causes'>Reef crash guide</a></nav>
+<p class="fine">&copy; 2026 Marine Triage Systems &middot; Steven Kolodske &middot; San Francisco, CA &middot; Worldwide by video. Guidance only; not veterinary care, and recovery cannot be guaranteed.</p></div></footer>
+<script src="site.js?v=20261210e"></script>
+</body>
+</html>
