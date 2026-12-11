@@ -915,7 +915,7 @@ var MTS = (function () {
     '<p>Founding prices for my first 10 clients, code WELCOME.</p>' +
     '<p>Live video, paid by card through Stripe. <a href="/help#book">What happens in each session</a></p>' +
     '<p>After you pay, text <a href="sms:+14155000121">415-500-0121</a> or email <a href="mailto:help@marinetriage.stream">help@marinetriage.stream</a> with your name, time zone and what you are seeing.</p>' +
-    '<p class="muted small">Guidance only; not veterinary care, and recovery cannot be guaranteed.</p>';
+    '<p class="muted small">Guidance only; recovery cannot be guaranteed.</p>';
   window.MTSBook = function (host) {
     var b = document.createElement("div"); b.className = "bookblock"; b.innerHTML = HTML; host.insertBefore(b, host.querySelector(":scope > a.back"));
   };
