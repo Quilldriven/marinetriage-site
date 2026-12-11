@@ -197,3 +197,24 @@ header .nav .btn.gold,header .nav .menu-toggle{min-height:46px;padding:10px 22px
 .bookblock .btn s{opacity:.7;margin-left:.3em}
 .card .save{font-size:14px;color:var(--cream)}
 .welcome{max-width:62ch;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+
+/* ===== Section heading waves: three layers of ocean swell =====
+   Each layer is a seamless tile that drifts at its own speed (the middle one the other way),
+   so the crests slide past each other like real water instead of a single squiggle. */
+main .head h2::after,h2.sub::after{content:"";display:block;width:210px;height:26px;margin-top:10px;
+background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='44'%20height='26'%20viewBox='0%200%2044%2026'%3E%3Cpath%20d='M0%2018C7%2018%2011%2011%2018%2011C25%2011%2028%2020%2034%2020C40%2020%2042%2018%2044%2018V26H0Z'%20fill='rgba%2893%2C240%2C210%2C.80%29'/%3E%3Cpath%20d='M0%2018C7%2018%2011%2011%2018%2011C25%2011%2028%2020%2034%2020C40%2020%2042%2018%2044%2018'%20fill='none'%20stroke='%23F2FFFB'%20stroke-width='1.6'%20stroke-linecap='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='64'%20height='26'%20viewBox='0%200%2064%2026'%3E%3Cpath%20d='M0%2016C10%2016%2015%208%2025%208C35%208%2041%2019%2049%2019C57%2019%2059%2016%2064%2016V26H0Z'%20fill='rgba%2893%2C240%2C210%2C.42%29'/%3E%3Cpath%20d='M0%2016C10%2016%2015%208%2025%208C35%208%2041%2019%2049%2019C57%2019%2059%2016%2064%2016'%20fill='none'%20stroke='rgba%28226%2C253%2C255%2C.55%29'%20stroke-width='1.2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='90'%20height='26'%20viewBox='0%200%2090%2026'%3E%3Cpath%20d='M0%2015C14%2015%2020%206%2035%206C50%206%2056%2017%2070%2017C82%2017%2085%2015%2090%2015V26H0Z'%20fill='rgba%2846%2C196%2C182%2C.30%29'/%3E%3C/svg%3E");
+background-size:44px 26px,64px 26px,90px 26px;background-repeat:repeat-x;background-position:0 0,0 0,0 0;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.card.whyme .head h2::after{display:none}
+@media(prefers-reduced-motion:no-preference){
+main .head h2::after,h2.sub::after{animation:swellDrift 5.5s linear infinite,swellBob 3.4s ease-in-out infinite alternate}
+@keyframes swellDrift{from{background-position:0 0,0 0,0 0}to{background-position:44px 0,-64px 0,90px 0}}
+@keyframes swellBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+}
+
+/* phones: the logo and name sit centered over the Emergency Help / Menu row on every page.
+   text-align and the width clamp keep it centered even if the name wraps in a wider web font. */
+@media(max-width:600px){header .nav .brand{flex:0 0 100%;width:100%;max-width:100%;justify-content:center;text-align:center;margin-inline:auto;font-size:clamp(15px,5.2vw,21px)}}
+
+/* desktop: make the hero's "Live video help for saltwater, reef and freshwater" line easier to read */
+@media(min-width:901px){.pagehead.hero .kicker{font-size:14px;letter-spacing:.1em;color:#F3E2B8}}
